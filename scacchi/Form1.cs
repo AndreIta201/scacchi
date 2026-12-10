@@ -21,15 +21,14 @@ namespace scacchi
 
             btn_conferma1.Enabled = false;
             btn_conferma2.Enabled = false;
-
-            giocatori.nome_giocatore1 = txt_nome1.Text;
-            giocatori.nome_giocatore2= txt_nome2.Text;
         }
 
         private void btn_conferma1_Click(object sender, EventArgs e)
         {
+            giocatori.nome_giocatore1 = txt_nome1.Text;
             pronto1 = 1;
             conta_pronti();
+           
         }
 
         private void txt_nome1_TextChanged(object sender, EventArgs e)
@@ -44,8 +43,10 @@ namespace scacchi
 
         private void btn_conferma2_Click(object sender, EventArgs e)
         {
+            giocatori.nome_giocatore2 = txt_nome2.Text;
             pronto2 = 1;
             conta_pronti();
+            
         }
 
         private void conta_pronti()

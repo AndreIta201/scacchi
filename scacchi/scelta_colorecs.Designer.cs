@@ -28,40 +28,42 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
+            this.img_dado1 = new System.Windows.Forms.PictureBox();
+            this.img_dado2 = new System.Windows.Forms.PictureBox();
             this.lbl_giocatore = new System.Windows.Forms.Label();
             this.btn_tira = new System.Windows.Forms.Button();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
+            this.lbl_risulato = new System.Windows.Forms.Label();
+            ((System.ComponentModel.ISupportInitialize)(this.img_dado1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.img_dado2)).BeginInit();
             this.SuspendLayout();
             // 
-            // pictureBox1
+            // img_dado1
             // 
-            this.pictureBox1.Image = global::scacchi.Properties.Resources.dice6;
-            this.pictureBox1.Location = new System.Drawing.Point(264, 162);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(123, 111);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 0;
-            this.pictureBox1.TabStop = false;
+            this.img_dado1.Image = global::scacchi.Properties.Resources.dice6;
+            this.img_dado1.Location = new System.Drawing.Point(264, 162);
+            this.img_dado1.Name = "img_dado1";
+            this.img_dado1.Size = new System.Drawing.Size(123, 111);
+            this.img_dado1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.img_dado1.TabIndex = 0;
+            this.img_dado1.TabStop = false;
             // 
-            // pictureBox2
+            // img_dado2
             // 
-            this.pictureBox2.Image = global::scacchi.Properties.Resources.dice1;
-            this.pictureBox2.Location = new System.Drawing.Point(445, 162);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(120, 111);
-            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox2.TabIndex = 1;
-            this.pictureBox2.TabStop = false;
+            this.img_dado2.Image = global::scacchi.Properties.Resources.dice1;
+            this.img_dado2.Location = new System.Drawing.Point(445, 162);
+            this.img_dado2.Name = "img_dado2";
+            this.img_dado2.Size = new System.Drawing.Size(120, 111);
+            this.img_dado2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.img_dado2.TabIndex = 1;
+            this.img_dado2.TabStop = false;
             // 
             // lbl_giocatore
             // 
             this.lbl_giocatore.AutoSize = true;
+            this.lbl_giocatore.Font = new System.Drawing.Font("Modern No. 20", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbl_giocatore.Location = new System.Drawing.Point(39, 34);
             this.lbl_giocatore.Name = "lbl_giocatore";
-            this.lbl_giocatore.Size = new System.Drawing.Size(35, 13);
+            this.lbl_giocatore.Size = new System.Drawing.Size(52, 18);
             this.lbl_giocatore.TabIndex = 2;
             this.lbl_giocatore.Text = "label1";
             // 
@@ -75,19 +77,30 @@
             this.btn_tira.UseVisualStyleBackColor = true;
             this.btn_tira.Click += new System.EventHandler(this.btn_tira_Click);
             // 
+            // lbl_risulato
+            // 
+            this.lbl_risulato.AutoSize = true;
+            this.lbl_risulato.Font = new System.Drawing.Font("Modern No. 20", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_risulato.Location = new System.Drawing.Point(355, 411);
+            this.lbl_risulato.Name = "lbl_risulato";
+            this.lbl_risulato.Size = new System.Drawing.Size(106, 18);
+            this.lbl_risulato.TabIndex = 4;
+            this.lbl_risulato.Text = "RISULTATO";
+            // 
             // scelta_colorecs
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.lbl_risulato);
             this.Controls.Add(this.btn_tira);
             this.Controls.Add(this.lbl_giocatore);
-            this.Controls.Add(this.pictureBox2);
-            this.Controls.Add(this.pictureBox1);
+            this.Controls.Add(this.img_dado2);
+            this.Controls.Add(this.img_dado1);
             this.Name = "scelta_colorecs";
             this.Text = "scelta_colorecs";
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.img_dado1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.img_dado2)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -95,9 +108,10 @@
 
         #endregion
 
-        private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.PictureBox pictureBox2;
+        private System.Windows.Forms.PictureBox img_dado1;
+        private System.Windows.Forms.PictureBox img_dado2;
         private System.Windows.Forms.Label lbl_giocatore;
         private System.Windows.Forms.Button btn_tira;
+        private System.Windows.Forms.Label lbl_risulato;
     }
 }
