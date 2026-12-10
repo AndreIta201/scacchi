@@ -28,12 +28,76 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
+            this.lbl_giocatore = new System.Windows.Forms.Label();
+            this.btn_tira = new System.Windows.Forms.Button();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
+            this.SuspendLayout();
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::scacchi.Properties.Resources.dice6;
+            this.pictureBox1.Location = new System.Drawing.Point(264, 162);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(123, 111);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 0;
+            this.pictureBox1.TabStop = false;
+            // 
+            // pictureBox2
+            // 
+            this.pictureBox2.Image = global::scacchi.Properties.Resources.dice1;
+            this.pictureBox2.Location = new System.Drawing.Point(445, 162);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(120, 111);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox2.TabIndex = 1;
+            this.pictureBox2.TabStop = false;
+            // 
+            // lbl_giocatore
+            // 
+            this.lbl_giocatore.AutoSize = true;
+            this.lbl_giocatore.Location = new System.Drawing.Point(39, 34);
+            this.lbl_giocatore.Name = "lbl_giocatore";
+            this.lbl_giocatore.Size = new System.Drawing.Size(35, 13);
+            this.lbl_giocatore.TabIndex = 2;
+            this.lbl_giocatore.Text = "label1";
+            // 
+            // btn_tira
+            // 
+            this.btn_tira.Location = new System.Drawing.Point(264, 321);
+            this.btn_tira.Name = "btn_tira";
+            this.btn_tira.Size = new System.Drawing.Size(301, 75);
+            this.btn_tira.TabIndex = 3;
+            this.btn_tira.Text = "TIRA";
+            this.btn_tira.UseVisualStyleBackColor = true;
+            this.btn_tira.Click += new System.EventHandler(this.btn_tira_Click);
+            // 
+            // scelta_colorecs
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.btn_tira);
+            this.Controls.Add(this.lbl_giocatore);
+            this.Controls.Add(this.pictureBox2);
+            this.Controls.Add(this.pictureBox1);
+            this.Name = "scelta_colorecs";
             this.Text = "scelta_colorecs";
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
         }
 
         #endregion
+
+        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.PictureBox pictureBox2;
+        private System.Windows.Forms.Label lbl_giocatore;
+        private System.Windows.Forms.Button btn_tira;
     }
 }
