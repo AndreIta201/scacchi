@@ -57,6 +57,7 @@ namespace scacchi
             {
                 scelta_colorecs secondForm = new scelta_colorecs();
                 secondForm.Show();
+                this.Hide();
             }
         }
 

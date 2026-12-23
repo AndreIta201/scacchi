@@ -17,9 +17,21 @@ namespace scacchi
         int punti_g1 = 0, punti_g2 = 0;
         int tiri = 0;
 
+        private readonly Timer _timerScacchiera;
+        private DateTime _fineAttesa;
+        private const double DurataSecondi = 2.5;
+
         public scelta_colorecs()
         {
             InitializeComponent();
+
+            lbl_countdown.Visible = false;
+
+            _timerScacchiera = new Timer
+            {
+                Interval = 100 
+            };
+            _timerScacchiera.Tick += TimerScacchiera_Tick;
 
             int estrazione = random.Next(1, 3);
 
@@ -37,6 +49,9 @@ namespace scacchi
 
         private void btn_tira_Click(object sender, EventArgs e)
         {
+            if (tiri >= 2)
+                return;
+
             int estrazione1 = random.Next(1, 7), op1 = 0, op2 = 0, estrazione2 = random.Next(1, 7);
             switch (estrazione1)
             {
@@ -106,21 +121,52 @@ namespace scacchi
                 punti_g1 = op1;
                 lbl_risulato.Text = giocatori.nome_giocatore1 + " ha estratto il numero: " + op1;
                 turno = 2;
-                lbl_giocatore.Text = "Tocca al giocatore: " + giocatori.nome_giocatore2;
+                if (tiri < 2)
+                    lbl_giocatore.Text = "Tocca al giocatore: " + giocatori.nome_giocatore2;
             }
             else if (turno == 2)
             {
                 punti_g2 = op1;
                 lbl_risulato.Text = giocatori.nome_giocatore2 + " ha estratto il numero: " + op1;
                 turno = 1;
-                lbl_giocatore.Text = "Tocca al giocatore: " + giocatori.nome_giocatore1;
+                if (tiri < 2)
+                    lbl_giocatore.Text = "Tocca al giocatore: " + giocatori.nome_giocatore1;
             }
 
             if (tiri == 2)
             {
                 btn_tira.Enabled = false;
-            
+                lbl_giocatore.Text = "Apertura scacchiera in corso...";
+                _fineAttesa = DateTime.UtcNow.AddSeconds(DurataSecondi);
+                lbl_countdown.Text = $"Inizio game in: {DurataSecondi:0.0} s";
+                lbl_countdown.Visible = true;
+                _timerScacchiera.Start();
             }
+        }
+
+        private void TimerScacchiera_Tick(object sender, EventArgs e)
+        {
+            double residui = (_fineAttesa - DateTime.UtcNow).TotalSeconds;
+
+            if (residui > 0)
+            {
+                lbl_countdown.Text = $"Avvio tra {residui:0.0} s";
+                return;
+            }
+
+            _timerScacchiera.Stop();
+            lbl_countdown.Text = "Avvio tra 0.0 s";
+
+            scacchiera thirdForm = new scacchiera();
+            thirdForm.Show();
+            this.Hide();
+        }
+
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            _timerScacchiera.Stop();
+            _timerScacchiera.Dispose();
+            base.OnFormClosed(e);
         }
     }
 }

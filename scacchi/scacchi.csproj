@@ -55,6 +55,12 @@
     <Compile Include="giocatori.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="scacchiera.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="scacchiera.Designer.cs">
+      <DependentUpon>scacchiera.cs</DependentUpon>
+    </Compile>
     <Compile Include="scelta_colorecs.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -74,6 +80,9 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="scacchiera.resx">
+      <DependentUpon>scacchiera.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="scelta_colorecs.resx">
       <DependentUpon>scelta_colorecs.cs</DependentUpon>
     </EmbeddedResource>
@@ -107,6 +116,54 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\dice6.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\phprnyp9x.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\WhitePawn.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\WhitePawn1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\LightPawn.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\DarkPawn.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\DarkPawn1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\WhiteKing.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\DarkKing.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\LightQueen.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\DarkQueen.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\DarkKnight.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\LightKnight.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\LightRook.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\DarkRook.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\DarkBishop.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\LightBishop.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
