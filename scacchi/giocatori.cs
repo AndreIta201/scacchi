@@ -10,5 +10,8 @@ namespace scacchi
     {
         public static string nome_giocatore1;
         public static string nome_giocatore2;
+
+        public static string giocatore_vincente;
+        public static string giocatore_perdente;
     }
 }

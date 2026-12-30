@@ -69,6 +69,8 @@
             this.btn_surrender_light = new System.Windows.Forms.Button();
             this.btn_stalemate_dark = new System.Windows.Forms.Button();
             this.btn_surrender_dark = new System.Windows.Forms.Button();
+            this.lbl_timer_dark = new System.Windows.Forms.Label();
+            this.lbl_timer_light = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.img_bishopDD)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.img_queenD)).BeginInit();
@@ -511,6 +513,7 @@
             this.btn_stalemate_light.TabIndex = 36;
             this.btn_stalemate_light.Text = "PATTA";
             this.btn_stalemate_light.UseVisualStyleBackColor = false;
+            this.btn_stalemate_light.Click += new System.EventHandler(this.btn_stalemate_light_Click_1);
             // 
             // btn_surrender_light
             // 
@@ -523,6 +526,7 @@
             this.btn_surrender_light.TabIndex = 37;
             this.btn_surrender_light.Text = "ARRENDITI";
             this.btn_surrender_light.UseVisualStyleBackColor = false;
+            this.btn_surrender_light.Click += new System.EventHandler(this.btn_surrender_light_Click);
             // 
             // btn_stalemate_dark
             // 
@@ -535,6 +539,7 @@
             this.btn_stalemate_dark.TabIndex = 38;
             this.btn_stalemate_dark.Text = "PATTA";
             this.btn_stalemate_dark.UseVisualStyleBackColor = false;
+            this.btn_stalemate_dark.Click += new System.EventHandler(this.btn_stalemate_dark_Click_1);
             // 
             // btn_surrender_dark
             // 
@@ -547,6 +552,31 @@
             this.btn_surrender_dark.TabIndex = 39;
             this.btn_surrender_dark.Text = "ARRENDITI";
             this.btn_surrender_dark.UseVisualStyleBackColor = false;
+            this.btn_surrender_dark.Click += new System.EventHandler(this.btn_surrender_dark_Click);
+            // 
+            // lbl_timer_dark
+            // 
+            this.lbl_timer_dark.AutoSize = true;
+            this.lbl_timer_dark.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.lbl_timer_dark.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_timer_dark.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.lbl_timer_dark.Location = new System.Drawing.Point(223, 4);
+            this.lbl_timer_dark.Name = "lbl_timer_dark";
+            this.lbl_timer_dark.Size = new System.Drawing.Size(82, 25);
+            this.lbl_timer_dark.TabIndex = 40;
+            this.lbl_timer_dark.Text = "TIMER";
+            // 
+            // lbl_timer_light
+            // 
+            this.lbl_timer_light.AutoSize = true;
+            this.lbl_timer_light.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.lbl_timer_light.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbl_timer_light.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.lbl_timer_light.Location = new System.Drawing.Point(223, 701);
+            this.lbl_timer_light.Name = "lbl_timer_light";
+            this.lbl_timer_light.Size = new System.Drawing.Size(82, 25);
+            this.lbl_timer_light.TabIndex = 41;
+            this.lbl_timer_light.Text = "TIMER";
             // 
             // scacchiera
             // 
@@ -555,6 +585,8 @@
             this.BackgroundImage = global::scacchi.Properties.Resources.phprnyp9x;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(624, 747);
+            this.Controls.Add(this.lbl_timer_light);
+            this.Controls.Add(this.lbl_timer_dark);
             this.Controls.Add(this.btn_surrender_dark);
             this.Controls.Add(this.btn_stalemate_dark);
             this.Controls.Add(this.btn_surrender_light);
@@ -678,5 +710,7 @@
         private System.Windows.Forms.Button btn_surrender_light;
         private System.Windows.Forms.Button btn_stalemate_dark;
         private System.Windows.Forms.Button btn_surrender_dark;
+        private System.Windows.Forms.Label lbl_timer_dark;
+        private System.Windows.Forms.Label lbl_timer_light;
     }
 }
