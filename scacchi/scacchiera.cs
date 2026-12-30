@@ -1,15 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Linq;
 using System.Windows.Forms;
 
 namespace scacchi
 {
     public partial class scacchiera : Form
     {
-        private const int Bordo = 0;
-
         private class PedoneInfo
         {
             public PictureBox Controllo { get; set; }
@@ -19,21 +16,21 @@ namespace scacchi
             public string nome_pedina { get; set; }
         }
 
-        private readonly List<PedoneInfo> _pedoni = new List<PedoneInfo>();
+        private List<PedoneInfo> _pedoni = new List<PedoneInfo>();
         private PedoneInfo _selezionato = null;
-        private PedoneInfo _enPassant = null; // pedone appena avanzato di 2
+        private PedoneInfo _enPassant = null;
         private string _turno = "Light";
         private bool _partitaFinita = false;
-
-        private float LarghezzaCasella => (ClientSize.Width - 2 * Bordo) / 8f;
-        private float AltezzaCasella => (ClientSize.Height - 2 * Bordo) / 8f;
+        private Random _random = new Random();
 
         public scacchiera()
         {
             InitializeComponent();
 
-            ClientSize = new Size(640, 640);
-            BackgroundImageLayout = ImageLayout.Stretch;
+            ClientSize = new Size(640, 760);
+            BackColor = Color.Black;
+            BackgroundImage = null;
+            DoubleBuffered = true;
             pictureBox1.Visible = false;
 
             PictureBox[] bianchi =
@@ -55,141 +52,244 @@ namespace scacchi
 
             RegistraAltriPezzi();
 
+            Paint += Scacchiera_Paint;
             MouseClick += Scacchiera_MouseClick;
-            Shown += (s, e) => PosizionaTutti();
+            Shown += Scacchiera_Shown;
 
             Text = "Turno: Bianco";
         }
 
-       
+        private void Scacchiera_Shown(object sender, EventArgs e)
+        {
+            PosizionaTutti();
+        }
+
         private void RegistraAltriPezzi()
         {
             string[] ordine = { "Torre", "Cavallo", "Alfiere", "Regina", "Re", "Alfiere", "Cavallo", "Torre" };
 
-            var altri = Controls.OfType<PictureBox>()
-                .Where(pb => pb != pictureBox1 && !(pb.Tag is PedoneInfo))
-                .ToList();
-
-            foreach (var pb in altri)
+            foreach (Control c in Controls)
             {
-                int colonna = (int)((pb.Left + pb.Width / 2) / LarghezzaCasella);
-                colonna = Math.Max(0, Math.Min(7, colonna));
-                bool bianco = pb.Top + pb.Height / 2 > ClientSize.Height / 2;
+                if (c is PictureBox && c != pictureBox1 && c.Tag is PedoneInfo == false)
+                {
+                    PictureBox pb = c as PictureBox;
+                    int colonna = (pb.Left + pb.Width / 2) / 80;
 
-                RegistraPedone(pb, bianco ? "Light" : "Dark", colonna, bianco ? 7 : 0, ordine[colonna]);
+                    if (colonna < 0)
+                    {
+                        colonna = 0;
+                    }
+                    if (colonna > 7)
+                    {
+                        colonna = 7;
+                    }
+
+                    if (pb.Top + pb.Height / 2 > 320)
+                    {
+                        RegistraPedone(pb, "Light", colonna, 7, ordine[colonna]);
+                    }
+                    else
+                    {
+                        RegistraPedone(pb, "Dark", colonna, 0, ordine[colonna]);
+                    }
+                }
             }
         }
 
         private void RegistraPedone(PictureBox pb, string colore, int colonna, int riga, string nome)
         {
-            var info = new PedoneInfo
-            {
-                Controllo = pb,
-                Colore = colore,
-                Colonna = colonna,
-                Riga = riga,
-                nome_pedina = nome
-            };
+            PedoneInfo info = new PedoneInfo();
+            info.Controllo = pb;
+            info.Colore = colore;
+            info.Colonna = colonna;
+            info.Riga = riga;
+            info.nome_pedina = nome;
+
             pb.Tag = info;
             pb.SizeMode = PictureBoxSizeMode.Zoom;
             pb.Size = new Size(70, 70);
+            pb.BackColor = Color.Transparent;
             pb.Click += Pedone_Click;
-            pb.Paint += Pedone_Paint;
+
             _pedoni.Add(info);
+        }
+
+        private int Vista(int numero)
+        {
+            if (_turno == "Light")
+            {
+                return numero;
+            }
+            else
+            {
+                return 7 - numero;
+            }
+        }
+
+        private void Scacchiera_Paint(object sender, PaintEventArgs e)
+        {
+            for (int c = 0; c < 8; c++)
+            {
+                for (int r = 0; r < 8; r++)
+                {
+                    if ((c + r) % 2 == 0)
+                    {
+                        e.Graphics.FillRectangle(Brushes.Beige, c * 80, r * 80 + 60, 80, 80);
+                    }
+                    else
+                    {
+                        e.Graphics.FillRectangle(Brushes.OliveDrab, c * 80, r * 80 + 60, 80, 80);
+                    }
+                }
+            }
+
+            for (int i = 0; i < 8; i++)
+            {
+                int numero = 8 - Vista(i);
+                char lettera = (char)('a' + Vista(i));
+
+                e.Graphics.DrawString(numero.ToString(), Font, Brushes.Black, 2, i * 80 + 62);
+                e.Graphics.DrawString(lettera.ToString(), Font, Brushes.Black, i * 80 + 66, 684);
+            }
         }
 
         private void PosizionaTutti()
         {
-            foreach (var pedone in _pedoni)
-                PosizionaPedone(pedone);
-        }
+            foreach (PedoneInfo p in _pedoni)
+            {
+                int x = Vista(p.Colonna) * 80 + 5;
+                int y = Vista(p.Riga) * 80 + 65;
 
-        private void PosizionaPedone(PedoneInfo pedone)
-        {
-            int x = (int)(Bordo + (pedone.Colonna + 0.5f) * LarghezzaCasella);
-            int y = (int)(Bordo + (pedone.Riga + 0.5f) * AltezzaCasella);
-
-            pedone.Controllo.Location = new Point(
-                x - pedone.Controllo.Width / 2,
-                y - pedone.Controllo.Height / 2);
-            pedone.Controllo.BringToFront();
+                p.Controllo.Location = new Point(x, y);
+                p.Controllo.BringToFront();
+            }
         }
 
         private PedoneInfo PedoneIn(int colonna, int riga)
         {
-            return _pedoni.FirstOrDefault(p => p.Colonna == colonna && p.Riga == riga);
+            foreach (PedoneInfo p in _pedoni)
+            {
+                if (p.Colonna == colonna && p.Riga == riga)
+                {
+                    return p;
+                }
+            }
+            return null;
         }
 
         private void Pedone_Click(object sender, EventArgs e)
         {
-            if (_partitaFinita) return;
-
-            var pedone = (sender as PictureBox)?.Tag as PedoneInfo;
-            if (pedone == null) return;
-
-            if (pedone.Colore == _turno)
+            if (_partitaFinita)
             {
-                var precedente = _selezionato;
-                _selezionato = (_selezionato == pedone) ? null : pedone;
-                precedente?.Controllo.Invalidate();
-                pedone.Controllo.Invalidate();
+                return;
+            }
+
+            PictureBox pb = sender as PictureBox;
+            PedoneInfo pezzo = pb.Tag as PedoneInfo;
+
+            if (pezzo.Colore == _turno)
+            {
+                if (_selezionato != null)
+                {
+                    _selezionato.Controllo.BackColor = Color.Transparent;
+                }
+
+                if (_selezionato == pezzo)
+                {
+                    _selezionato = null;
+                }
+                else
+                {
+                    _selezionato = pezzo;
+                    pb.BackColor = Color.Gold;
+                }
             }
             else if (_selezionato != null)
             {
-                TentaMossa(pedone.Colonna, pedone.Riga);
+                TentaMossa(pezzo.Colonna, pezzo.Riga);
             }
         }
 
         private void Scacchiera_MouseClick(object sender, MouseEventArgs e)
         {
-            if (_partitaFinita || _selezionato == null) return;
+            if (_partitaFinita || _selezionato == null)
+            {
+                return;
+            }
 
-            int colonna = (int)Math.Floor((e.X - Bordo) / LarghezzaCasella);
-            int riga = (int)Math.Floor((e.Y - Bordo) / AltezzaCasella);
+            int colonna = e.X / 80;
+            if (e.Y < 60)
+            {
+                return;
+            }
 
-            if (colonna < 0 || colonna > 7 || riga < 0 || riga > 7) return;
+            int riga = (e.Y - 60) / 80;
 
-            TentaMossa(colonna, riga);
+            if (colonna < 8 && riga < 8)
+            {
+                TentaMossa(Vista(colonna), Vista(riga));
+            }
         }
 
-        private bool MossaValida(PedoneInfo pedone, int colonna, int riga, out PedoneInfo catturato)
+        private bool MossaValida(PedoneInfo pezzo, int colonna, int riga, out PedoneInfo catturato)
         {
             catturato = null;
 
-            if (pedone.nome_pedina != "Pedone")
+            if (pezzo.nome_pedina != "Pedone")
             {
-                if (!RegolaPezzo(pedone, colonna, riga)) return false;
-                catturato = PedoneIn(colonna, riga);
+                if (RegolaPezzo(pezzo, colonna, riga))
+                {
+                    catturato = PedoneIn(colonna, riga);
+                    return true;
+                }
+                return false;
+            }
+
+            int direzione = 1;
+            int rigaPartenza = 1;
+
+            if (pezzo.Colore == "Light")
+            {
+                direzione = -1;
+                rigaPartenza = 6;
+            }
+
+            int deltaColonna = colonna - pezzo.Colonna;
+            int deltaRiga = riga - pezzo.Riga;
+            PedoneInfo destinazione = PedoneIn(colonna, riga);
+
+            if (deltaColonna == 0 && deltaRiga == direzione && destinazione == null)
+            {
                 return true;
             }
 
-            int direzione = pedone.Colore == "Light" ? -1 : 1;
-            int rigaPartenza = pedone.Colore == "Light" ? 6 : 1;
-            int deltaColonna = colonna - pedone.Colonna;
-            int deltaRiga = riga - pedone.Riga;
-            PedoneInfo destinazione = PedoneIn(colonna, riga);
-
-            if (deltaColonna == 0 && deltaRiga == direzione)
-                return destinazione == null;
-
-            if (deltaColonna == 0 && deltaRiga == 2 * direzione && pedone.Riga == rigaPartenza)
-                return destinazione == null && PedoneIn(colonna, pedone.Riga + direzione) == null;
+            if (deltaColonna == 0 && deltaRiga == 2 * direzione && pezzo.Riga == rigaPartenza)
+            {
+                if (destinazione == null && PedoneIn(colonna, pezzo.Riga + direzione) == null)
+                {
+                    return true;
+                }
+            }
 
             if (Math.Abs(deltaColonna) == 1 && deltaRiga == direzione)
             {
                 if (destinazione != null)
                 {
-                    if (destinazione.Colore == pedone.Colore) return false;
-                    catturato = destinazione;
-                    return true;
+                    if (destinazione.Colore != pezzo.Colore)
+                    {
+                        catturato = destinazione;
+                        return true;
+                    }
                 }
-
-                // Presa al varco
-                PedoneInfo accanto = PedoneIn(colonna, pedone.Riga);
-                if (accanto != null && accanto == _enPassant && accanto.Colore != pedone.Colore)
+                else
                 {
-                    catturato = accanto;
-                    return true;
+                    PedoneInfo accanto = PedoneIn(colonna, pezzo.Riga);
+
+                    if (accanto != null && accanto == _enPassant && accanto.Colore != pezzo.Colore)
+                    {
+                        catturato = accanto;
+                        return true;
+                    }
                 }
             }
 
@@ -200,66 +300,140 @@ namespace scacchi
         {
             int dc = Math.Abs(colonna - pezzo.Colonna);
             int dr = Math.Abs(riga - pezzo.Riga);
-            if (dc == 0 && dr == 0) return false;
-
             PedoneInfo destinazione = PedoneIn(colonna, riga);
-            if (destinazione != null && destinazione.Colore == pezzo.Colore) return false;
+
+            if (dc == 0 && dr == 0)
+            {
+                return false;
+            }
+
+            if (destinazione != null && destinazione.Colore == pezzo.Colore)
+            {
+                return false;
+            }
 
             switch (pezzo.nome_pedina)
             {
-                case "Cavallo": return dc * dr == 2;
-                case "Re": return dc <= 1 && dr <= 1;
-                case "Torre": return (dc == 0 || dr == 0) && PercorsoLibero(pezzo, colonna, riga);
-                case "Alfiere": return dc == dr && PercorsoLibero(pezzo, colonna, riga);
-                case "Regina": return (dc == 0 || dr == 0 || dc == dr) && PercorsoLibero(pezzo, colonna, riga);
-                default: return false;
+                case "Cavallo":
+                    return dc * dr == 2;
+
+                case "Re":
+                    return dc <= 1 && dr <= 1;
+
+                case "Torre":
+                    return (dc == 0 || dr == 0) && PercorsoLibero(pezzo, colonna, riga);
+
+                case "Alfiere":
+                    return dc == dr && PercorsoLibero(pezzo, colonna, riga);
+
+                case "Regina":
+                    return (dc == 0 || dr == 0 || dc == dr) && PercorsoLibero(pezzo, colonna, riga);
+
+                default:
+                    return false;
             }
         }
 
         private bool PercorsoLibero(PedoneInfo pezzo, int colonna, int riga)
         {
-            int passoC = Math.Sign(colonna - pezzo.Colonna);
-            int passoR = Math.Sign(riga - pezzo.Riga);
+            int passoColonna = 0;
+            int passoRiga = 0;
 
-            for (int c = pezzo.Colonna + passoC, r = pezzo.Riga + passoR;
-                 c != colonna || r != riga;
-                 c += passoC, r += passoR)
+            if (colonna > pezzo.Colonna)
             {
-                if (PedoneIn(c, r) != null) return false;
+                passoColonna = 1;
             }
-            return true;
-        }
-        private bool CasellaAttaccata(int colonna, int riga, string attaccante)
-        {
-            foreach (var p in _pedoni.Where(x => x.Colore == attaccante))
+            if (colonna < pezzo.Colonna)
             {
-                if (p.nome_pedina == "Pedone")
+                passoColonna = -1;
+            }
+            if (riga > pezzo.Riga)
+            {
+                passoRiga = 1;
+            }
+            if (riga < pezzo.Riga)
+            {
+                passoRiga = -1;
+            }
+
+            int passi = Math.Abs(colonna - pezzo.Colonna);
+
+            if (passi == 0)
+            {
+                passi = Math.Abs(riga - pezzo.Riga);
+            }
+
+            for (int i = 1; i < passi; i++)
+            {
+                if (PedoneIn(pezzo.Colonna + i * passoColonna, pezzo.Riga + i * passoRiga) != null)
                 {
-                    // Il pedone attacca solo in diagonale
-                    int direzione = p.Colore == "Light" ? -1 : 1;
-                    if (Math.Abs(colonna - p.Colonna) == 1 && riga - p.Riga == direzione)
-                        return true;
+                    return false;
                 }
-                else if (RegolaPezzo(p, colonna, riga))
-                    return true;
             }
-            return false;
+
+            return true;
         }
 
         private bool InScacco(string colore)
         {
-            var re = _pedoni.FirstOrDefault(p => p.nome_pedina == "Re" && p.Colore == colore);
-            string avversario = colore == "Light" ? "Dark" : "Light";
-            return re != null && CasellaAttaccata(re.Colonna, re.Riga, avversario);
+            PedoneInfo re = null;
+
+            foreach (PedoneInfo p in _pedoni)
+            {
+                if (p.nome_pedina == "Re" && p.Colore == colore)
+                {
+                    re = p;
+                }
+            }
+
+            if (re == null)
+            {
+                return false;
+            }
+
+            foreach (PedoneInfo p in _pedoni)
+            {
+                if (p.Colore != colore)
+                {
+                    if (p.nome_pedina == "Pedone")
+                    {
+                        int direzione = 1;
+
+                        if (p.Colore == "Light")
+                        {
+                            direzione = -1;
+                        }
+
+                        if (Math.Abs(re.Colonna - p.Colonna) == 1 && re.Riga - p.Riga == direzione)
+                        {
+                            return true;
+                        }
+                    }
+                    else if (RegolaPezzo(p, re.Colonna, re.Riga))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
         }
 
         private bool MossaLegale(PedoneInfo pezzo, int colonna, int riga, out PedoneInfo catturato)
         {
-            if (!MossaValida(pezzo, colonna, riga, out catturato)) return false;
+            if (MossaValida(pezzo, colonna, riga, out catturato) == false)
+            {
+                return false;
+            }
 
-            // Provo la mossa, controllo il re e poi annullo
-            int vecchiaColonna = pezzo.Colonna, vecchiaRiga = pezzo.Riga;
-            if (catturato != null) _pedoni.Remove(catturato);
+            int vecchiaColonna = pezzo.Colonna;
+            int vecchiaRiga = pezzo.Riga;
+
+            if (catturato != null)
+            {
+                _pedoni.Remove(catturato);
+            }
+
             pezzo.Colonna = colonna;
             pezzo.Riga = riga;
 
@@ -267,23 +441,50 @@ namespace scacchi
 
             pezzo.Colonna = vecchiaColonna;
             pezzo.Riga = vecchiaRiga;
-            if (catturato != null) _pedoni.Add(catturato);
 
-            return !scacco;
+            if (catturato != null)
+            {
+                _pedoni.Add(catturato);
+            }
+
+            return scacco == false;
         }
+
         private bool HaMosse(string colore)
         {
-            foreach (var pezzo in _pedoni.Where(p => p.Colore == colore).ToList())
-                for (int colonna = 0; colonna < 8; colonna++)
-                    for (int riga = 0; riga < 8; riga++)
-                        if (MossaLegale(pezzo, colonna, riga, out _))
-                            return true;
+            List<PedoneInfo> copia = new List<PedoneInfo>(_pedoni);
+
+            foreach (PedoneInfo pezzo in copia)
+            {
+                if (pezzo.Colore == colore)
+                {
+                    for (int colonna = 0; colonna < 8; colonna++)
+                    {
+                        for (int riga = 0; riga < 8; riga++)
+                        {
+                            PedoneInfo catturato;
+
+                            if (MossaLegale(pezzo, colonna, riga, out catturato))
+                            {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+
             return false;
         }
+
         private void TentaMossa(int colonna, int riga)
         {
-            var pedone = _selezionato;
-            if (!MossaValida(pedone, colonna, riga, out PedoneInfo catturato)) return;
+            PedoneInfo pezzo = _selezionato;
+            PedoneInfo catturato;
+
+            if (MossaLegale(pezzo, colonna, riga, out catturato) == false)
+            {
+                return;
+            }
 
             if (catturato != null)
             {
@@ -291,64 +492,76 @@ namespace scacchi
                 _pedoni.Remove(catturato);
             }
 
-            bool doppioPasso = pedone.nome_pedina == "Pedone" && Math.Abs(riga - pedone.Riga) == 2;
-            _enPassant = doppioPasso ? pedone : null;
-
-            pedone.Colonna = colonna;
-            pedone.Riga = riga;
-            PosizionaPedone(pedone);
-
-            _selezionato = null;
-            pedone.Controllo.Invalidate();
-
-            if (catturato != null && catturato.nome_pedina == "Re")
+            if (pezzo.nome_pedina == "Pedone" && Math.Abs(riga - pezzo.Riga) == 2)
             {
-                FinePartita($"Vince il {(pedone.Colore == "Light" ? "Bianco" : "Nero")}!");
-                return;
+                _enPassant = pezzo;
+            }
+            else
+            {
+                _enPassant = null;
             }
 
-            // Promozione: il pedone in fondo diventa regina
-            if (pedone.nome_pedina == "Pedone" && (riga == 0 || riga == 7))
-                Promuovi(pedone);
+            pezzo.Colonna = colonna;
+            pezzo.Riga = riga;
+            pezzo.Controllo.BackColor = Color.Transparent;
+            _selezionato = null;
 
-            _turno = _turno == "Light" ? "Dark" : "Light";
-            Text = "Turno: " + (_turno == "Light" ? "Bianco" : "Nero");
+            if (pezzo.nome_pedina == "Pedone" && (riga == 0 || riga == 7))
+            {
+                Promuovi(pezzo);
+            }
 
-            if (!HaMosse(_turno))
-                FinePartita(InScacco(_turno) ? "Scacco matto!" : "Patta per stallo.");
+            if (_turno == "Light")
+            {
+                _turno = "Dark";
+                Text = "Turno: Nero";
+            }
+            else
+            {
+                _turno = "Light";
+                Text = "Turno: Bianco";
+            }
+
+            PosizionaTutti();
+            Invalidate(true);
+
+            if (HaMosse(_turno) == false)
+            {
+                _partitaFinita = true;
+
+                if (InScacco(_turno))
+                {
+                    MessageBox.Show("Scacco matto!");
+                }
+                else
+                {
+                    MessageBox.Show("Patta per stallo.");
+                }
+            }
             else if (InScacco(_turno))
-                Text += " - Scacco!";
+            {
+                Text = Text + " - Scacco!";
+            }
         }
 
         private void Promuovi(PedoneInfo pedone)
         {
-            pedone.nome_pedina = "Regina";
+            string[] scelte = { "Regina", "Torre", "Alfiere", "Cavallo" };
+            pedone.nome_pedina = scelte[_random.Next(4)];
 
-            var regina = Controls.OfType<PictureBox>().FirstOrDefault(pb =>
-                pb.Tag is PedoneInfo info && info != pedone &&
-                info.Colore == pedone.Colore && info.nome_pedina == "Regina");
+            foreach (Control c in Controls)
+            {
+                if (c.Tag is PedoneInfo)
+                {
+                    PedoneInfo info = c.Tag as PedoneInfo;
 
-            if (regina == null) return;
-            pedone.Controllo.Image = regina.Image;
-            pedone.Controllo.BackgroundImage = regina.BackgroundImage;
-        }
-
-        
-
-        private void FinePartita(string messaggio)
-        {
-            _partitaFinita = true;
-            Text = messaggio;
-            MessageBox.Show(messaggio);
-        }
-
-        private void Pedone_Paint(object sender, PaintEventArgs e)
-        {
-            var pb = sender as PictureBox;
-            if (pb == null || _selezionato == null || pb.Tag != _selezionato) return;
-
-            using (var pen = new Pen(Color.Gold, 3))
-                e.Graphics.DrawRectangle(pen, 1, 1, pb.Width - 3, pb.Height - 3);
+                    if (info != pedone && info.Colore == pedone.Colore && info.nome_pedina == pedone.nome_pedina)
+                    {
+                        pedone.Controllo.Image = info.Controllo.Image;
+                        pedone.Controllo.BackgroundImage = info.Controllo.BackgroundImage;
+                    }
+                }
+            }
         }
     }
 }
