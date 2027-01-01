@@ -63,6 +63,16 @@ namespace scacchi.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap caro_kann_defense_2_d5 {
+            get {
+                object obj = ResourceManager.GetObject("caro-kann-defense-2-d5", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap DarkBishop {
             get {
                 object obj = ResourceManager.GetObject("DarkBishop", resourceCulture);

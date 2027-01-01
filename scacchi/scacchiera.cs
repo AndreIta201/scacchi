@@ -28,10 +28,17 @@ namespace scacchi
         private Stopwatch _cronoBianco = new Stopwatch();
         private Stopwatch _cronoNero = new Stopwatch();
         private System.Windows.Forms.Timer _orologio = new System.Windows.Forms.Timer();
+        private int _tempoInizialeSecondi;
 
-        public scacchiera()
+        public scacchiera() : this(10)
+        {
+        }
+
+        public scacchiera(int minutiPerGiocatore)
         {
             InitializeComponent();
+
+            _tempoInizialeSecondi = minutiPerGiocatore * 60;
 
             ClientSize = new Size(640, 760);
             BackColor = Color.Black;
@@ -766,7 +773,7 @@ namespace scacchi
 
         private int SecondiRimasti(Stopwatch crono)
         {
-            int secondi = 600 - (int)crono.Elapsed.TotalSeconds;
+            int secondi = _tempoInizialeSecondi - (int)crono.Elapsed.TotalSeconds;
 
             if (secondi < 0)
             {

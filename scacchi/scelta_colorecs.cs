@@ -150,7 +150,7 @@ namespace scacchi
                 giocatori.giocatore_perdente = giocatori.nome_giocatore1;
             }
 
-            lbl_giocatore.Text = "Apertura scacchiera in corso...";
+            lbl_giocatore.Text = "Caricamento scacchiera in corso...";
             _fineAttesa = DateTime.UtcNow.AddSeconds(2.5);
             lbl_countdown.Text = "Avvio tra 2,5 s";
             lbl_countdown.Visible = true;
@@ -169,7 +169,7 @@ namespace scacchi
 
             _timerScacchiera.Stop();
 
-            scacchiera thirdForm = new scacchiera();
+            selezione_partita thirdForm = new selezione_partita();
             thirdForm.Show();
             Hide();
         }

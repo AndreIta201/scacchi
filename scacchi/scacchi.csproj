@@ -52,6 +52,12 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="selezione_partita.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="selezione_partita.Designer.cs">
+      <DependentUpon>selezione_partita.cs</DependentUpon>
+    </Compile>
     <Compile Include="giocatori.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -85,6 +91,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="scelta_colorecs.resx">
       <DependentUpon>scelta_colorecs.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="selezione_partita.resx">
+      <DependentUpon>selezione_partita.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -170,6 +179,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\purple-chess-board-vector-hipster-purple-chess-board-vector-chess-board-pattern-143090552.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\caro-kann-defense-2-d5.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
