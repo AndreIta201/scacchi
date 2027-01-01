@@ -165,5 +165,11 @@
   <ItemGroup>
     <None Include="Resources\LightBishop.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\sfondo form 1.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\purple-chess-board-vector-hipster-purple-chess-board-vector-chess-board-pattern-143090552.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

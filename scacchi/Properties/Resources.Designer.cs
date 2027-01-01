@@ -253,6 +253,27 @@ namespace scacchi.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap purple_chess_board_vector_hipster_purple_chess_board_vector_chess_board_pattern_143090552 {
+            get {
+                object obj = ResourceManager.GetObject("purple-chess-board-vector-hipster-purple-chess-board-vector-chess-board-pattern-1" +
+                        "43090552", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap sfondo_form_1 {
+            get {
+                object obj = ResourceManager.GetObject("sfondo form 1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap WhiteKing {
             get {
                 object obj = ResourceManager.GetObject("WhiteKing", resourceCulture);
